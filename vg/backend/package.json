@@ -1,0 +1,50 @@
+{
+  "name": "vg-logistics-backend",
+  "version": "1.0.0",
+  "description": "VG Global Logistics Backend API Server",
+  "main": "dist/index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "lint": "eslint src --ext .ts",
+    "typecheck": "tsc --noEmit",
+    "db:push": "cd supabase && supabase db push",
+    "db:push:linked": "cd supabase && supabase db push --linked",
+    "db:reset": "cd supabase && supabase db reset",
+    "db:diff": "cd supabase && supabase db diff",
+    "db:migrate:new": "cd supabase && supabase migration new",
+    "db:status": "cd supabase && supabase migration list",
+    "functions:serve": "cd supabase && supabase functions serve",
+    "functions:deploy": "cd supabase && supabase functions deploy",
+    "supabase:start": "cd supabase && supabase start",
+    "supabase:stop": "cd supabase && supabase stop",
+    "supabase:link": "cd supabase && supabase link"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.86.2",
+    "@types/cookie-parser": "^1.4.10",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "express-rate-limit": "^7.4.1",
+    "helmet": "^8.0.0",
+    "ioredis": "^5.8.2",
+    "resend": "^6.5.2",
+    "twilio": "^5.3.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.16.5",
+    "eslint": "^9.32.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.8.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
